@@ -8,3 +8,11 @@ jobs:
     steps:
       - name: test
         run: echo "test"
+      
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install repo
+      
+      - name: Check repo version
+        run: echo $(repo version)
