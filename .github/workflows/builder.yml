@@ -24,4 +24,7 @@ jobs:
           repo sync -c --no-tags -j$(nproc)
         
       - name: Build kernel
-        run: tools/bazel run --config=fast --lto=thin //common:kernel_aarch64_dist
+        run: |
+          pwd
+          cd gki
+          tools/bazel run --config=fast --lto=thin //common:kernel_aarch64_dist
